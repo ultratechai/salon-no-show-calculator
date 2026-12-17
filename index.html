@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salon No-Show Cost Calculator — how much do missed appointments cost?</title>
+<meta name="description" content="Free calculator for beauty salons, barbers and nail studios: see how much revenue no-shows cost you per month and per year.">
+<link rel="canonical" href="https://ultratechai.github.io/salon-no-show-calculator/">
+<style>body{font:17px/1.55 system-ui,sans-serif;margin:0;background:#fff7f8;color:#1f1f23}main{max-width:680px;margin:0 auto;padding:24px 18px}h1{font-size:1.7rem;line-height:1.25;margin:.2em 0 .4em}.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px #9f12391a;margin:18px 0}label{display:block;font-weight:600;margin:14px 0 4px}input{width:100%;box-sizing:border-box;font-size:1.1rem;padding:10px;border:1px solid #e4c3cb;border-radius:10px}.res{font-size:1.15rem}.big{font-size:2rem;font-weight:800;color:#9f1239}.cta{display:inline-block;background:#9f1239;color:#fff;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin-top:10px}small{color:#6b6b74}.lang{float:right}.lang a{margin-left:8px;color:#9f1239}</style></head>
+<body><main>
+<div class="lang"><a href="#" onclick="setL('en');return false">EN</a><a href="#" onclick="setL('az');return false">AZ</a><a href="#" onclick="setL('ru');return false">RU</a></div>
+<h1 data-t="h">How much do no-shows cost your salon?</h1>
+<p data-t="p">Enter your own numbers. Everything is calculated in your browser — nothing is sent anywhere.</p>
+<div class="card">
+<label data-t="l1">Appointments per week</label><input id="a" type="number" min="0" value="80">
+<label data-t="l2">No-shows and last-minute cancellations (%)</label><input id="n" type="number" min="0" max="100" value="10">
+<label data-t="l3">Average price of an appointment</label><input id="v" type="number" min="0" value="30">
+<label data-t="l4">If you could cut no-shows by (%)</label><input id="r" type="number" min="0" max="100" value="30">
+</div>
+<div class="card res">
+<div data-t="r1">Lost per month:</div><div class="big" id="m">–</div>
+<div data-t="r2">Lost per year:</div><div class="big" id="y">–</div>
+<p><span data-t="r3">Recovered per year with your reduction:</span> <b id="s">–</b></p>
+<small data-t="note">Estimate: 4.33 weeks per month, 52 weeks per year. Currency is the one you entered.</small>
+</div>
+<div class="card"><p data-t="c">Online booking with reminders and a calendar for every master helps clients remember their visit and makes it easy to rebook a free slot.</p>
+<a class="cta" href="https://beautybooks.net/?utm_source=github&utm_medium=tool&utm_campaign=noshow" data-t="b">Try BeautyBooks — online booking for salons</a></div>
+<p><small>Made by <a href="https://ultratechai.net">UltraTechAI OÜ</a> (Estonia, EU) · <a href="https://github.com/ultratechai/salon-no-show-calculator">Source</a> · MIT License</small></p>
+</main>
+<script>
+const T={az:{h:"Gəlməyən müştərilər salonunuza neçəyə başa gəlir?",p:"Öz rəqəmlərinizi yazın. Hesab brauzerinizdə aparılır, heç yerə göndərilmir.",l1:"Həftəlik qeydiyyat sayı",l2:"Gəlməyən və son anda ləğv edənlər (%)",l3:"Bir qeydiyyatın orta qiyməti",l4:"Gəlməyənləri neçə faiz azaltsanız",r1:"Aylıq itki:",r2:"İllik itki:",r3:"Bu azalma ilə ildə geri qazanılan:",note:"Təxmini: ayda 4,33 həftə, ildə 52 həftə. Valyuta yazdığınız valyutadır.",c:"Xatırlatmalı onlayn rezervasiya və hər usta üçün təqvim müştərinin gəlişini yadda saxlamasına və boşalan vaxtın tez doldurulmasına kömək edir.",b:"BeautyBooks — salonlar üçün onlayn rezervasiya"},
+ru:{h:"Сколько салону стоят неявки клиентов?",p:"Введите свои цифры. Расчёт идёт в браузере, данные никуда не отправляются.",l1:"Записей в неделю",l2:"Неявки и отмены в последний момент (%)",l3:"Средний чек записи",l4:"Если сократить неявки на (%)",r1:"Потери в месяц:",r2:"Потери в год:",r3:"Возвращается в год при таком сокращении:",note:"Оценка: 4,33 недели в месяц, 52 недели в год. Валюта — та, что вы ввели.",c:"Онлайн-запись с напоминаниями и календарём для каждого мастера помогает клиентам не забывать о визите и быстро занимать освободившееся время.",b:"BeautyBooks — онлайн-запись для салонов"}};
+const E={};document.querySelectorAll('[data-t]').forEach(e=>E[e.dataset.t]=e.textContent);
+function setL(l){document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=(T[l]||{})[e.dataset.t]||E[e.dataset.t]);}
+const f=x=>Math.round(x).toLocaleString();
+function c(){const a=+A.value||0,n=(+N.value||0)/100,v=+V.value||0,r=(+R.value||0)/100,w=a*n*v;M.textContent=f(w*4.33);Y.textContent=f(w*52);S.textContent=f(w*52*r);}
+const [A,N,V,R,M,Y,S]=['a','n','v','r','m','y','s'].map(i=>document.getElementById(i));[A,N,V,R].forEach(i=>i.oninput=c);c();
+const bl=(navigator.language||'').slice(0,2);if(T[bl])setL(bl);
+</script></body></html>
